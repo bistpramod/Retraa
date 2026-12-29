@@ -271,3 +271,49 @@ test('suspension, admin removal, own payment protection, cancellation and restar
   assert.deepEqual(await admin('/admin/stats'), before)
   assert.deepEqual(db.pragma('foreign_key_check'), [])
 })
+
+test('the Vite proxy allows same-origin form posts and rejects other origins', async () => {
+  const { createServer } = await import('vite')
+  process.env.PORT = String(server.address().port)
+  const vite = await createServer({
+    root: 'client',
+    cacheDir: join(temp, 'vite-cache'),
+    server: { host: '127.0.0.1', port: 0, hmr: false, watch: null },
+    optimizeDeps: { noDiscovery: true, include: [] },
+  })
+  try {
+    await vite.listen()
+    const base = 'http://127.0.0.1:' + vite.httpServer.address().port
+    const login = (origin) =>
+      fetch(base + '/api/auth/login', {
+        method: 'POST',
+        headers: { origin, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: 'buyer@retraa.com', password: 'Buyer123!' }),
+      })
+    assert.equal((await login(base)).status, 200)
+    assert.equal((await login('https://example.test')).status, 403)
+  } finally {
+    await vite.close()
+  }
+})
+
+test('production requires a private key and skips demo users and products', () => {
+  const env = { ...process.env, NODE_ENV: 'production', JWT_SECRET: '' }
+  const missing = spawnSync(process.execPath, ['server/database/db.js'], { env, encoding: 'utf8' })
+  assert.match(missing.stderr, /Set JWT_SECRET/)
+  env.JWT_SECRET = 'test-only-isolated-secret-for-configuration-checks'
+  const result = spawnSync(
+    process.execPath,
+    [
+      '--input-type=module',
+      '-e',
+      `
+    import db from './server/database/db.js'
+    console.log(['categories','users','products'].map(name => db.prepare('SELECT count(*) FROM ' + name).pluck().get()).join(','))
+  `,
+    ],
+    { env, encoding: 'utf8' }
+  )
+  assert.equal(result.status, 0, result.stderr)
+  assert.equal(result.stdout.trim(), '8,0,0')
+})
