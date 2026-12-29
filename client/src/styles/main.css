@@ -1,0 +1,116 @@
+:root {
+  color-scheme: dark;
+  --bg: #101014;
+  --surface: #1a1a21;
+  --raised: #22222c;
+  --line: #2d2d37;
+  --text: #f6f5fb;
+  --muted: #aaa9ba;
+  --accent: #b396ff;
+  --primary: #8051ee;
+  --display: 'Outfit Variable', sans-serif;
+  font-family: 'Inter Variable', Arial, sans-serif;
+  font-synthesis: none;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, fieldset { margin: 0 }
+body { font-size: 14px; line-height: 1.55 }
+#root { min-height: 100vh; display: flex; flex-direction: column }
+.container { width: min(1248px, 90%); margin-inline: auto }
+main { flex: 1; padding-block: 42px 80px }
+main:has(.home) { padding-top: 28px }
+a { color: inherit; text-decoration: none; transition: color .15s }
+button, input, textarea, select { font: inherit; color: inherit; min-width: 0 }
+button { background: none; border: none; padding: 0; cursor: pointer }
+button:disabled, fieldset:disabled button { opacity: .55; cursor: default }
+button, .btn, .back, .actions, .heading, .brand, nav, .quick, .guest, .search, .row, .line, .seller, .tabs, .crumbs {
+  display: flex; align-items: center; gap: 10px
+}
+svg { display: block; flex-shrink: 0 }
+.lucide { stroke-width: 1.9 }
+:focus-visible { outline: 3px solid #b699ff; outline-offset: 3px }
+h1, h2, h3 { font-family: var(--display); font-weight: 670; line-height: 1.23; letter-spacing: -.025em; overflow-wrap: anywhere }
+h1 { font-size: clamp(30px, 3vw, 40px); letter-spacing: -.035em }
+h2 { font-size: 26px; display: flex; align-items: center; gap: 11px }
+h3 { font-size: 19px }
+p, .muted, small { color: var(--muted) }
+small { display: block; font-size: 13px; margin-top: 3px; font-weight: 450 }
+.purple { color: var(--accent) }
+.danger { color: #ff929e }
+button.danger:hover { color: #ff667a }
+.actions { flex-wrap: wrap; gap: 12px }
+.heading { justify-content: space-between; margin-bottom: 20px }
+.heading a.purple { display: flex; gap: 7px; align-items: center; font-weight: 600 }
+.heading a.purple svg { width: 17px }
+a.purple:hover { color: #d6c6ff }
+.btn {
+  justify-content: center; gap: 9px; min-height: 45px; padding: 10px 20px; font-size: 14px;
+  border: 1px solid transparent; border-radius: 9px; font-weight: 630; background: var(--primary); color: white;
+  transition: background .16s, border-color .16s; line-height: 1.3; text-align: center
+}
+.btn:hover:not(:disabled) { background: #9163fc }
+.btn svg, .back svg { width: 18px; height: 18px; stroke-width: 2.1 }
+.btn.secondary { background: var(--raised); border-color: #43434f }
+.btn.secondary:hover:not(:disabled) { background: #30303d; border-color: #5c5b70 }
+.btn.small { padding: 8px 13px; min-height: 36px; font-size: 13px; border-radius: 8px; gap: 7px }
+.small svg { width: 15px; height: 15px }
+.icon { position: relative; padding: 6px; display: inline-flex; justify-content: center }
+.icon svg { width: 22px; height: 22px }
+.icon i {
+  display: grid; place-items: center; position: absolute; top: -2px; right: -3px;
+  font-size: 10px; font-style: normal; line-height: 1; font-weight: 700; border-radius: 12px;
+  min-width: 16px; padding-inline: 3px; height: 16px; color: white; background: var(--primary)
+}
+.panel, .table-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 15px; padding: 26px }
+.empty { text-align: center; display: grid; justify-items: center; gap: 13px; padding: 65px 22px }
+.empty > svg { color: var(--accent); margin-bottom: 6px }
+.empty p { font-size: 15px }
+.empty a { margin-top: 6px }
+.intro { font-size: 15px; margin: 8px 0 28px }
+.toast {
+  position: fixed; bottom: 27px; left: 50%; transform: translateX(-50%); z-index: 6; max-width: 90%; pointer-events: none;
+  padding: 13px 24px; color: white; font-weight: 570; background: #302644;
+  border-radius: 12px; border: 1px solid #7457a2; box-shadow: 0 6px 20px #0007; text-align: center
+}
+.error { padding: 12px 15px; border-radius: 9px; background: #52242d78; font-size: 14px; color: #ffb7bf }
+header { border-bottom: 1px solid #282831; background: #131317 }
+.topbar { min-height: 78px; gap: 30px; font-size: 14px; font-weight: 550 }
+.brand { font-family: var(--display); letter-spacing: -1.25px; font-weight: 780; line-height: 1; font-size: 30px; gap: 10px }
+.nav-market { margin-left: 16px }
+.nav-market, .nav-sell { color: #e5e4ed }
+.topbar a.active, .topbar a:not(.btn,.brand):hover, .back:hover, .crumbs a:hover, footer a:not(.brand):hover { color: var(--accent) }
+.search {
+  flex: 1; background: #202027; height: 43px; border: 1px solid #33333e; border-radius: 10px;
+  padding: 0 12px 0 14px; margin-inline: 8px; color: var(--muted); min-width: 0
+}
+.search input { border: 0; background: transparent; width: 100%; padding: 0; color: white; outline: none; font-size: 14px; font-weight: 430 }
+input::placeholder, textarea::placeholder { color: #9392a2; opacity: 1 }
+.search:focus-within { border-color: var(--accent) }
+kbd { font-family: inherit; font-size: 12px; width: 23px; flex-shrink: 0; line-height: 21px; text-align: center; border: 1px solid #42424e; border-radius: 5px }
+.quick { gap: 13px; margin-right: -8px }
+.quick::after { content: ''; margin-left: 8px; width: 1px; height: 26px; background: #34343e }
+.guest { gap: 22px; font-weight: 600 }
+.guest .btn { min-height: 40px; padding: 9px 20px }
+.menu { position: relative; display: none }
+.menu.signed { display: block }
+.account { font-weight: 600 }
+.account span { max-width: 120px; overflow: hidden; text-overflow: ellipsis }
+.account b { border-radius: 50%; width: 36px; height: 36px; display: grid; place-items: center; background: #493479; color: #dfd2ff; font-size: 17px }
+.dropdown {
+  position: absolute; right: 0; z-index: 5; top: calc(100% + 14px); padding: 8px; width: 224px;
+  border: 1px solid #3c3c47; border-radius: 14px; background: var(--raised); box-shadow: 0 8px 30px #0006
+}
+.dropdown a, .dropdown button, .menu-info { padding: 10px 14px; font-weight: 540; width: 100%; border-radius: 8px }
+.dropdown a { display: flex; align-items: center; gap: 10px }
+.menu-info { overflow-wrap: anywhere; border-bottom: 1px solid #454454; margin-bottom: 4px }
+.dropdown :is(a,button):hover { background: #30303a }
+.dropdown svg { width: 17px }
+footer { border-top: 1px solid var(--line); color: var(--muted) }
+footer .container { display: flex; align-items: center; gap: 24px; padding-block: 34px }
+footer .brand { color: white; font-size: 24px }
+footer img { width: 30px }
+footer span { margin-right: auto }
+footer small { margin: 0 0 0 12px }

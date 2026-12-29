@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.sqlite*
+*.db*
+*.log
+server/uploads/*
+!server/uploads/.gitkeep
+.env*
+!.env.example
+.DS_Store
+coverage/
+test-results/

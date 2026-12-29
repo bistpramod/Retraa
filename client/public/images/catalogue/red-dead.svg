@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 474">
+ <defs>
+ <linearGradient id="sky" x2="0%" y2="100%"><stop stop-color="#d70012"/><stop offset=".78" stop-color="#ff7235"/></linearGradient>
+ <linearGradient id="plastic"><stop stop-opacity=".5"/><stop offset=".05" stop-color="white" stop-opacity=".38"/><stop offset=".11" stop-opacity=".07"/><stop offset=".88" stop-color="white" stop-opacity="0"/><stop offset=".98" stop-color="white" stop-opacity=".32"/><stop offset="1" stop-opacity=".4"/></linearGradient>
+ <clipPath id="cover"><rect width="310" height="408"/></clipPath></defs>
+ <g transform="translate(16,3) skewY(4)">
+ <rect y="3" width="340" height="440" rx="11" fill="#141421"/><rect width="335" height="438" rx="10" fill="#064fa5"/>
+ <g transform="translate(19,14)" clip-path="url(#cover)">
+ <rect width="310" height="415" fill="url(#sky)"/><rect width="310" height="40" fill="#064fa5"/>
+ <text x="155" y="30" fill="white" font-family="sans-serif" font-size="26" text-anchor="middle" letter-spacing="5" font-weight="bold">PS4</text>
+ <path d="M0 281L80 214 126 260 234 170 310 231V412H0" fill="#0e1028" opacity=".25"/>
+ <path d="M0 350L120 282 186 334 270 268 310 300V415H0" fill="#090817" opacity=".37"/>
+ <circle cx="150" cy="310" r="143" fill="#ffac27"/><path d="M0 337l88-40 35 9 67-43 86 31 64-9v155H0" fill="#a41310"/>
+  <g fill="#160f11"><path d="M0 425L30 360 118 319 119 292 100 265 96 235 213 245 196 279 204 292 182 316 219 336 283 360 315 425Z"/>
+  <path d="M54 214Q64 227 110 228L137 181 144 176 203 183 209 192 211 241Q252 248 269 237Q245 279 127 254Q46 243 54 214"/>
+  <path d="M111 346L50 296 45 256 28 255 32 303 83 382Z"/></g>
+  <path d="M126 321L190 352 172 402Z M161 264L181 265 171 270Z M120 220L129 198 127 221 180 236Z" fill="#ef311c"/>
+ <text x="155" y="104" textLength="272" lengthAdjust="spacingAndGlyphs" font-family="sans-serif" font-size="63" font-weight="1000" fill="white" stroke="#180a0c" paint-order="stroke" stroke-width="6" text-anchor="middle">RED DEAD</text><text x="155" y="148" textLength="272" lengthAdjust="spacingAndGlyphs" font-family="sans-serif" font-size="46" font-weight="1000" fill="#1f1013" stroke="none" paint-order="stroke" stroke-width="6" text-anchor="middle">REDEMPTION II</text>
+ <rect x="10" y="359" width="35" height="39" fill="#15151c" stroke="white" stroke-width="3"/><path d="M16 371h22M16 379h22M16 387h12" stroke="white" stroke-width="4"/>
+ </g><rect width="335" height="438" rx="10" fill="url(#plastic)"/><path d="M14 6V431" stroke="#020812" stroke-width="6" opacity=".4"/>
+ </g></svg>
